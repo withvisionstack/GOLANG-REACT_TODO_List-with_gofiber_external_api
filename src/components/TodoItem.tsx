@@ -13,7 +13,7 @@ const TodoItem = ({ todo }: { todo: Todo }) => {
 		mutationFn: async () => {
 			if (todo.completed) return alert("Todo is already completed");
 			try {
-				const res = await fetch(BASE_URL + `/todos/${todo._id}`, {
+				const res = await fetch(BASE_URL + `/todos/${todo.id}`, {
 					method: "PATCH",
 				});
 				const data = await res.json();
