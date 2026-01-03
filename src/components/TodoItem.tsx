@@ -80,14 +80,15 @@ const TodoItem = ({ todo }: { todo: Todo }) => {
         )}
       </Flex>
       <Flex gap={2} alignItems={"center"}>
-        <Box color={"green.500"} cursor={"pointer"} onClick={() => updateTodo()}>
-          {!isUpdating && <FaCheckCircle size={20} />}
-          {isUpdating && <Spinner size={"sm"} />}
-        </Box>
-        <Box color={"red.500"} cursor={"pointer"} onClick={() => deleteTodo()}>
-          {!isDeleting && <MdDelete size={25} />}
-          {isDeleting && <Spinner size={"sm"} />}
-        </Box>
+      <Box color={"green.500"} cursor={"pointer"} onClick={() => updateTodo(todo.id)}>
+      {!isUpdating && <FaCheckCircle size={20} />}
+      {isUpdating && <Spinner size={"sm"} />}
+    </Box>
+
+<Box color={"red.500"} cursor={"pointer"} onClick={() => deleteTodo(todo.id)}>
+  {!isDeleting && <MdDelete size={25} />}
+  {isDeleting && <Spinner size={"sm"} />}
+</Box>
       </Flex>
     </Flex>
   );
